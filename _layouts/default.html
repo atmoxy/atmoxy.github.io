@@ -1,8 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) { t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
   {% seo %}
   <meta name="theme-color" content="#0a1628">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,6 +29,7 @@
       <div class="nav-links">
         <a href="{{ '/questions/' | relative_url }}">Questions</a>
         <a href="{{ '/about/' | relative_url }}">About</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between dark and light theme">☀️</button>
       </div>
     </nav>
   </header>
@@ -32,5 +41,29 @@
   <footer>
     © {{ site.time | date: '%Y' }} {{ site.title }} · {{ site.tagline }}
   </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      function current() { return document.documentElement.getAttribute('data-theme'); }
+      function setIcon() { btn.textContent = current() === 'dark' ? '☀️' : '🌙'; }
+      function syncGiscus(t) {
+        var frame = document.querySelector('iframe.giscus-frame');
+        if (!frame) return;
+        frame.contentWindow.postMessage(
+          { giscus: { setConfig: { theme: t === 'dark' ? 'transparent_dark' : 'light' } } },
+          'https://giscus.app'
+        );
+      }
+      setIcon();
+      btn.addEventListener('click', function () {
+        var t = current() === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        try { localStorage.setItem('theme', t); } catch (e) {}
+        setIcon();
+        syncGiscus(t);
+      });
+    })();
+  </script>
 </body>
 </html>

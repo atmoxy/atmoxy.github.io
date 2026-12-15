@@ -3,7 +3,7 @@
   --bg: #0a1628;
   --bg-card: #112240;
   --bg-card-hover: #15294d;
-  --accent: #64ffda;
+  --accent: #4fc3f7;
   --accent-soft: rgba(100, 255, 218, 0.1);
   --text: #ccd6f6;
   --text-muted: #8892b0;
@@ -28,7 +28,7 @@ body {
 /* ----- Header ----- */
 .site-header {
   position: sticky; top: 0; z-index: 10;
-  background: rgba(10, 22, 40, 0.85);
+  background: var(--header-bg);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -60,13 +60,13 @@ hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
   border-radius: 16px;
   border: 1px solid var(--border);
   background:
-    radial-gradient(ellipse at top, rgba(100, 255, 218, 0.18), transparent 65%),
-    linear-gradient(180deg, #112240 0%, var(--bg) 100%);
+    radial-gradient(ellipse at top, var(--glow), transparent 65%),
+    linear-gradient(180deg, var(--bg-card) 0%, var(--bg) 100%);
 }
 .hero h1 {
   font-size: 3.2rem; margin: 0; letter-spacing: 3px;
   color: var(--heading);
-  text-shadow: 0 0 30px rgba(100, 255, 218, 0.35);
+  text-shadow: var(--hero-shadow);
 }
 .hero p { color: var(--text-muted); font-size: 1.15rem; margin: 0.6rem 0 0; }
 
@@ -152,3 +152,42 @@ footer {
   h1 { font-size: 1.8rem; }
   .nav-links a { margin-left: 1rem; }
 }
+
+/* ===== Theme variables (dark is default) ===== */
+:root {
+  --header-bg: rgba(10, 22, 40, 0.85);
+  --glow: rgba(100, 255, 218, 0.18);
+  --hero-shadow: 0 0 30px rgba(100, 255, 218, 0.35);
+}
+
+/* ===== Light theme ===== */
+html[data-theme="light"] {
+  --bg: #f5f9fc;
+  --bg-card: #ffffff;
+  --bg-card-hover: #eef6fb;
+  --accent: #0b7a75;
+  --accent-soft: rgba(11, 122, 117, 0.08);
+  --text: #2d3e4e;
+  --text-muted: #5b6b7a;
+  --heading: #0b2540;
+  --border: rgba(11, 61, 99, 0.14);
+  --header-bg: rgba(245, 249, 252, 0.85);
+  --glow: rgba(11, 122, 117, 0.12);
+  --hero-shadow: none;
+}
+
+body { transition: background 0.3s, color 0.3s; }
+
+/* ===== Theme toggle button ===== */
+.theme-toggle {
+  margin-left: 1.5rem;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: transparent;
+  font-size: 1.05rem; line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.theme-toggle:hover { border-color: var(--accent); transform: rotate(20deg); }
+.nav-links { display: flex; align-items: center; }
