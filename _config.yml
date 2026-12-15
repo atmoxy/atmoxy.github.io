@@ -7,3 +7,15 @@ author: Vivek Salunke
 
 markdown: kramdown
 permalink: pretty
+
+collections:
+  questions:
+    output: true
+    permalink: /q/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: questions
+    values:
+      layout: question

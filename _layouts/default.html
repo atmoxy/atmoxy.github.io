@@ -14,11 +14,20 @@
     h1, h2, h3 { color: #0b3d63; line-height: 1.3; }
     a { color: #1b6ca8; }
     footer { text-align: center; padding: 2rem 1rem; color: #6b7c8a; font-size: 0.9rem; }
+    .meta { color: #6b7c8a; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0; }
+    .short-answer { background: #e3f0fa; border-left: 5px solid #1b6ca8; padding: 1rem 1.2rem; border-radius: 6px; margin: 1.5rem 0; }
+    .tags span { display: inline-block; background: #dceaf5; color: #0b3d63; padding: 0.2rem 0.7rem; border-radius: 20px; font-size: 0.85rem; margin: 0.2rem; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.5rem 0; }
   </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body);"></script>
 </head>
 <body>
   <header>
     <a class="logo" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <a href="{{ '/questions/' | relative_url }}">Questions</a>
     <a href="{{ '/about/' | relative_url }}">About</a>
   </header>
 
