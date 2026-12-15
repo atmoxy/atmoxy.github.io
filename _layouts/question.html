@@ -27,4 +27,6 @@ layout: default
     {% for tag in page.tags %}<span>#{{ tag }}</span>{% endfor %}
   </p>
   {% endif %}
+  <h2>Discussion</h2>
+  {% include comments.html %}
 </article>
