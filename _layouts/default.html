@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% if page.title %}{{ page.title }} — {% endif %}{{ site.title }}</title>
-  <meta name="description" content="{{ page.description | default: site.description }}">
+  {% seo %}
   <style>
     body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.7; color: #1d2b36; background: #f5f9fc; }
     header { background: linear-gradient(to right, #4a90d9, #1b6ca8); padding: 1rem 1.5rem; }

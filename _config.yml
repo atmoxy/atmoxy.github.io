@@ -19,3 +19,13 @@ defaults:
       type: questions
     values:
       layout: question
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+lang: en_IN
+social:
+  name: Atmoxy
+  links:
+    - https://github.com/atmoxy
