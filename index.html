@@ -1,29 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Atmoxy — Questions of Sky & Sea, Explained</title>
-  <meta name="description" content="Clear explanations of questions in atmospheric science, oceanography, climate and physics.">
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-family: system-ui, sans-serif;
-      color: #fff;
-      text-align: center;
-      background: linear-gradient(to bottom, #4a90d9 0%, #a8d4f0 50%, #1b6ca8 50%, #0b3d63 100%);
-    }
-    h1 { font-size: 3.5rem; margin: 0; letter-spacing: 2px; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
-    p  { font-size: 1.2rem; margin-top: 0.5rem; text-shadow: 0 1px 4px rgba(0,0,0,0.3); }
-  </style>
-</head>
-<body>
-  <h1>Atmoxy</h1>
-  <p>Questions of sky &amp; sea, explained. Coming soon.</p>
-</body>
-</html>
+---
+layout: default
+description: Clear explanations of questions in atmospheric science, oceanography, climate and physics.
+---
+<section class="hero">
+  <h1>{{ site.title }}</h1>
+  <p>{{ site.tagline }}</p>
+</section>
+
+<h2>Latest questions</h2>
+
+{% assign latest = site.questions | sort: "date" | reverse %}
+<ul class="q-list">
+  {% for q in latest limit: 6 %}
+  <li>
+    <a href="{{ q.url | relative_url }}">{{ q.title }}</a>
+    <span class="level">{{ q.category }} · {{ q.level }}</span>
+    <p>{{ q.short_answer | truncate: 140 }}</p>
+  </li>
+  {% endfor %}
+</ul>
+
+<a class="see-all" href="{{ '/questions/' | relative_url }}">See all questions →</a>
