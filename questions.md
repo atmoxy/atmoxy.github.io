@@ -1,5 +1,6 @@
 ---
 layout: default
+width: wide
 title: All Questions
 description: Search and browse every question on Atmoxy, grouped by topic.
 ---

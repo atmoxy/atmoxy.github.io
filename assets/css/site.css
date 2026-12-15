@@ -33,7 +33,7 @@ body {
   border-bottom: 1px solid var(--border);
 }
 .site-header nav {
-  max-width: 1000px; margin: 0 auto;
+  max-width: 1100px; margin: 0 auto;
   padding: 1rem 1.5rem;
   display: flex; align-items: center; justify-content: space-between;
 }
@@ -191,3 +191,15 @@ body { transition: background 0.3s, color 0.3s; }
 }
 .theme-toggle:hover { border-color: var(--accent); transform: rotate(20deg); }
 .nav-links { display: flex; align-items: center; }
+
+/* ===== Page widths ===== */
+main.narrow { max-width: 760px; }
+main.wide   { max-width: 1100px; }
+
+/* Card grid on wide pages */
+main.wide .q-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.2rem;
+}
+main.wide .q-list li { margin-bottom: 0; display: flex; flex-direction: column; }
