@@ -4,11 +4,11 @@
   --bg-card: #112240;
   --bg-card-hover: #15294d;
   --accent: #4fc3f7;
-  --accent-soft: rgba(100, 255, 218, 0.1);
+  --accent-soft: rgba(79, 195, 247, 0.1);
   --text: #ccd6f6;
   --text-muted: #8892b0;
   --heading: #e6f1ff;
-  --border: rgba(100, 255, 218, 0.12);
+  --border: rgba(79, 195, 247, 0.12);
   --radius: 12px;
 }
 
@@ -156,8 +156,8 @@ footer {
 /* ===== Theme variables (dark is default) ===== */
 :root {
   --header-bg: rgba(10, 22, 40, 0.85);
-  --glow: rgba(100, 255, 218, 0.18);
-  --hero-shadow: 0 0 30px rgba(100, 255, 218, 0.35);
+  --glow: rgba(79, 195, 247, 0.18);
+  --hero-shadow: 0 0 30px rgba(79, 195, 247, 0.35);
 }
 
 /* ===== Light theme ===== */
