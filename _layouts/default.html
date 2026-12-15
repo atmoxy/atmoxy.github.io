@@ -51,7 +51,7 @@
         var frame = document.querySelector('iframe.giscus-frame');
         if (!frame) return;
         frame.contentWindow.postMessage(
-          { giscus: { setConfig: { theme: t === 'dark' ? 'transparent_dark' : 'light' } } },
+          { giscus: { setConfig: { theme: t === 'dark' ? 'https://atmoxy.github.io/assets/css/giscus-dark.css' : 'https://atmoxy.github.io/assets/css/giscus-light.css' } } },
           'https://giscus.app'
         );
       }

@@ -1,7 +1,9 @@
 <div class="giscus"></div>
 <script>
   (function () {
-    var theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'transparent_dark';
+    var light = 'https://atmoxy.github.io/assets/css/giscus-light.css';
+    var dark  = 'https://atmoxy.github.io/assets/css/giscus-dark.css';
+    var theme = document.documentElement.getAttribute('data-theme') === 'light' ? light : dark;
     var attrs = {
       'data-repo': 'atmoxy/atmoxy.github.io',
       'data-repo-id': 'R_kgDOWUjglA',
