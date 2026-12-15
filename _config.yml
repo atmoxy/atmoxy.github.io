@@ -1,0 +1,9 @@
+title: Atmoxy
+tagline: Questions of sky & sea, explained
+description: Clear explanations of questions in atmospheric science, oceanography, climate and physics.
+url: "https://atmoxy.github.io"
+baseurl: ""
+author: Vivek Salunke
+
+markdown: kramdown
+permalink: pretty
