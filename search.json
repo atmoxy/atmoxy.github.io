@@ -1,0 +1,15 @@
+---
+layout: null
+---
+[
+{% for q in site.questions %}
+  {
+    "title": {{ q.title | jsonify }},
+    "url": {{ q.url | relative_url | jsonify }},
+    "category": {{ q.category | jsonify }},
+    "short": {{ q.short_answer | jsonify }},
+    "tags": {{ q.tags | jsonify }},
+    "content": {{ q.content | strip_html | strip_newlines | truncate: 3000 | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{% endfor %}
+]
