@@ -2,7 +2,7 @@
 title: Why is the sky blue?
 category: Atmosphere
 level: Beginner
-date: 2026-12-15
+date: 2026-12-15 20:30
 description: How Rayleigh scattering by air molecules makes the daytime sky blue and sunsets red.
 short_answer: Air molecules scatter short wavelengths (blue) far more strongly than long wavelengths (red). This scattered blue light reaches your eyes from every direction, so the whole sky looks blue.
 tags: [scattering, radiation, optics]

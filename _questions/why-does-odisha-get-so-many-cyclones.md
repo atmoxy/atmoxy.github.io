@@ -2,7 +2,7 @@
 title: Why does Odisha get so many cyclones?
 category: Atmosphere
 level: Intermediate
-date: 2026-12-15
+date: 2026-12-15 21:15
 description: Why the Bay of Bengal is a cyclone hotspot and why Odisha's coast is so often in the path, explained with the physics of cyclone formation.
 short_answer: The Bay of Bengal is warm, moist and fed by river freshwater that keeps its surface hot even under strong winds. Disturbances from the Pacific often drift into it, and cyclones that form there tend to move north-west, which takes many of them straight toward the Odisha coast.
 tags: [cyclones, bay-of-bengal, odisha, monsoon, ocean-atmosphere]
