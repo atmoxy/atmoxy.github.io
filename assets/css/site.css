@@ -203,3 +203,105 @@ main.wide .q-list {
   gap: 1.2rem;
 }
 main.wide .q-list li { margin-bottom: 0; display: flex; flex-direction: column; }
+
+/* =========================================================
+   GRADIENT THEME
+   ========================================================= */
+
+/* ----- Gradient colours: dark ----- */
+:root {
+  --grad: linear-gradient(135deg, #4fc3f7 0%, #7c4dff 100%);
+  --grad-soft: linear-gradient(135deg, rgba(79, 195, 247, 0.35), rgba(124, 77, 255, 0.35));
+  --grad-faint: linear-gradient(135deg, rgba(79, 195, 247, 0.08), rgba(124, 77, 255, 0.08));
+  --glow-2: rgba(124, 77, 255, 0.18);
+  --bg-grad:
+    radial-gradient(circle at 0% 0%, rgba(79, 195, 247, 0.10), transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(124, 77, 255, 0.12), transparent 45%);
+}
+
+/* ----- Gradient colours: light ----- */
+html[data-theme="light"] {
+  --grad: linear-gradient(135deg, #0b7a75 0%, #3b5bdb 100%);
+  --grad-soft: linear-gradient(135deg, rgba(11, 122, 117, 0.30), rgba(59, 91, 219, 0.30));
+  --grad-faint: linear-gradient(135deg, rgba(11, 122, 117, 0.06), rgba(59, 91, 219, 0.06));
+  --glow-2: rgba(59, 91, 219, 0.12);
+  --bg-grad:
+    radial-gradient(circle at 0% 0%, rgba(11, 122, 117, 0.08), transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(59, 91, 219, 0.08), transparent 45%);
+}
+
+/* ----- Page background: soft colour glows in the corners ----- */
+body {
+  background: var(--bg-grad), var(--bg);
+  background-attachment: fixed;
+}
+
+/* ----- Gradient text ----- */
+.logo, .hero h1, main h1, .meta {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.logo span { color: inherit; }
+.hero h1 { text-shadow: none; filter: drop-shadow(0 0 25px var(--glow)); }
+
+/* ----- Header & footer: gradient lines ----- */
+.site-header { border-bottom: none; }
+.site-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+  height: 1px; background: var(--grad); opacity: 0.5;
+}
+footer { border-top: none; position: relative; }
+footer::before {
+  content: ""; position: absolute; top: 0; left: 10%; right: 10%;
+  height: 1px; background: var(--grad); opacity: 0.4;
+}
+
+/* ----- Hero: two-colour glow ----- */
+.hero {
+  border: 1px solid transparent;
+  background:
+    radial-gradient(ellipse at top left, var(--glow), transparent 60%) padding-box,
+    radial-gradient(ellipse at bottom right, var(--glow-2), transparent 60%) padding-box,
+    linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+    var(--grad-soft) border-box;
+}
+
+/* ----- Cards: gradient borders ----- */
+.q-list li {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+    var(--grad-soft) border-box;
+}
+.q-list li:hover {
+  background:
+    linear-gradient(var(--bg-card-hover), var(--bg-card-hover)) padding-box,
+    var(--grad) border-box;
+  box-shadow: 0 8px 30px -10px var(--glow-2);
+}
+
+/* ----- Labels & tags: soft gradient fill ----- */
+.q-list .level, .tags span { background: var(--grad-faint); }
+
+/* ----- Short answer: gradient side bar ----- */
+.short-answer {
+  position: relative;
+  border-left: none;
+  background: var(--grad-faint);
+  padding-left: 1.6rem;
+}
+.short-answer::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 4px; border-radius: 8px 0 0 8px;
+  background: var(--grad);
+}
+
+/* ----- Theme button & search: gradient on hover/focus ----- */
+.theme-toggle:hover, #q-search:focus {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+    var(--grad) border-box;
+}
